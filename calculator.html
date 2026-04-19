@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Modern Calculator</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(120deg, #0f2027, #2c5364);
+    font-family: Arial;
+}
+
+.calculator {
+    width: 300px;
+    padding: 20px;
+    border-radius: 30px;
+    background: linear-gradient(145deg, #0d1b2a, #1b263b);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+}
+
+.display {
+    color: white;
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+.history {
+    font-size: 14px;
+    opacity: 0.6;
+}
+
+.result {
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    height: 60px;
+    border-radius: 15px;
+    border: none;
+    font-size: 18px;
+    color: white;
+    background: #1e2a38;
+    box-shadow: inset 0 0 5px rgba(255,255,255,0.05),
+                0 5px 10px rgba(0,0,0,0.5);
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.operator {
+    background: linear-gradient(145deg, #1e88e5, #1565c0);
+}
+
+.equal {
+    background: linear-gradient(145deg, #2196f3, #0d47a1);
+    grid-row: span 2;
+}
+
+.special {
+    background: #263238;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <div class="display">
+        <div id="history" class="history"></div>
+        <div id="result" class="result">0</div>
+    </div>
+
+    <div class="buttons">
+        <button class="special" onclick="append('Math.sqrt(')">√</button>
+        <button class="special" onclick="append('Math.sin(')">sin</button>
+        <button class="special" onclick="append('%')">%</button>
+        <button class="operator" onclick="append('/')">÷</button>
+
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button class="operator" onclick="append('*')">×</button>
+
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button class="operator" onclick="append('-')">−</button>
+
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button class="operator" onclick="append('+')">+</button>
+
+        <button onclick="append('0')">0</button>
+        <button onclick="append('.')">.</button>
+        <button onclick="clearAll()">C</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+let result = document.getElementById("result");
+let history = document.getElementById("history");
+
+let expression = "";
+
+function append(value) {
+    expression += value;
+    result.innerText = expression;
+}
+
+function clearAll() {
+    expression = "";
+    result.innerText = "0";
+    history.innerText = "";
+}
+
+function calculate() {
+    try {
+        let output = eval(expression);
+        history.innerText = expression;
+        result.innerText = output;
+        expression = output.toString();
+    } catch {
+        result.innerText = "Error";
+        expression = "";
+    }
+}
+</script>
+
+</body>
+</html>
